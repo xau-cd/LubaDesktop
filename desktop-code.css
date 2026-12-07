@@ -1,0 +1,43 @@
+/* Luba Code pour Windows — styles de la couche bureau */
+.dx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.03)}
+.dx-hint{color:#818a7e;font:12px 'Segoe UI','Inter',system-ui,sans-serif;margin-right:auto}
+.dx-bar .dx-run{background:#b8ff0d!important;color:#0b1100!important;border-color:#b8ff0d!important;font-weight:700}
+.dx-bar .dx-run:hover{background:#c9ff44!important}
+.dx-bar .dx-run.dx-stop{background:rgba(239,68,68,.14)!important;color:#ff8a8a!important;border-color:#ef4444!important}
+
+.dx-console{margin-top:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#050705;overflow:hidden;font-family:'JetBrains Mono',Consolas,monospace}
+.dx-console[hidden]{display:none}
+.dx-con-head{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.07);font:600 11px 'Segoe UI','Inter',sans-serif;color:#9aa596}
+.dx-con-title{margin-right:auto;letter-spacing:.06em;text-transform:uppercase}
+.dx-con-status{padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#c3cbc0}
+.dx-con-status.running{background:rgba(184,255,13,.1);color:#cfff69;animation:dxPulse 1s ease-in-out infinite}
+.dx-con-status.ok{background:rgba(184,255,13,.12);color:#cfff69}
+.dx-con-status.bad{background:rgba(239,68,68,.14);color:#ff9a9a}
+.dx-con-time{min-width:52px;text-align:right;color:#6c7569;font-variant-numeric:tabular-nums}
+.dx-con-body{max-height:260px;min-height:56px;overflow:auto;padding:10px 12px;font-size:12.5px;line-height:1.65;scrollbar-width:thin;scrollbar-color:#2a2f29 transparent}
+.dx-line{white-space:pre-wrap;word-break:break-word}
+.dx-line:empty::before{content:'\200b'}
+.dx-out{color:#c9d1c6}.dx-err{color:#ee7979}.dx-ok{color:#cfff69;margin-top:6px}.dx-cmd{color:#7f897c;margin-bottom:4px}
+.dx-in{color:#8fd0ff}.dx-in::before{content:'› ';color:#5f7f9a}
+.dx-ref{color:#8fd0ff;text-decoration:underline;text-underline-offset:2px}
+.dx-con-in{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-top:1px solid rgba(255,255,255,.07);color:#b8ff0d;font-size:12.5px}
+.dx-con-in[hidden]{display:none}
+.dx-con-in input{flex:1;height:100%;border:0;outline:0;background:transparent;color:#e6ece2;font:inherit}
+.dx-con-in input::placeholder{color:#4d554c}
+.dx-con-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.dx-btn{height:34px;padding:0 14px;border:0;border-radius:9px;background:#b8ff0d;color:#0b1100;font:600 12.5px 'Segoe UI','Inter',sans-serif;cursor:pointer;transition:background .15s}
+.dx-btn:hover{background:#c9ff44}
+.dx-btn.ghost{background:rgba(255,255,255,.07);color:#dfe6db}.dx-btn.ghost:hover{background:rgba(255,255,255,.12)}
+.dx-btn:focus-visible,.dx-bar .lc-btn:focus-visible{outline:2px solid #b8ff0d;outline-offset:2px}
+.dx-modal{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:rgba(0,0,0,.55);animation:dxFade .15s ease-out}
+.dx-card{width:min(440px,calc(100vw - 32px));padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#0e110d;box-shadow:0 30px 80px rgba(0,0,0,.6);display:grid;gap:14px;font-family:'Segoe UI','Inter',sans-serif;color:#f3f6ee;animation:dxPop .18s cubic-bezier(.22,.8,.24,1)}
+.dx-card strong{font-size:15px}
+.dx-card input{height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#070907;color:#f3f6ee;font:13px 'JetBrains Mono',Consolas,monospace;outline:none}
+.dx-card input:focus{border-color:#b8ff0d}
+.dx-row{display:flex;justify-content:flex-end;gap:8px}
+@keyframes dxFade{from{opacity:0}to{opacity:1}}
+@keyframes dxPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dxPulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.dx-modal,.dx-card,.dx-con-status.running{animation:none}}
+.dx-con-in input:focus,.dx-con-in input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}

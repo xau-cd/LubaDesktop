@@ -1,0 +1,55 @@
+{
+  "name": "luba-desktop",
+  "productName": "Luba.ia",
+  "version": "1.0.0",
+  "description": "Luba.ia pour Windows",
+  "author": "Hiklon Technologies",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.hiklon.luba",
+    "productName": "Luba.ia",
+    "copyright": "© 2026 Hiklon Technologies",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "code-runner.js",
+      "desktop-code.js",
+      "desktop-code.css",
+      "offline.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Luba.ia",
+      "artifactName": "Luba-Setup.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  }
+}

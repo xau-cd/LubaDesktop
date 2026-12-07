@@ -1,0 +1,37 @@
+name: Compiler Luba pour Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Compiler l'installateur
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Conserver l'installateur
+        uses: actions/upload-artifact@v4
+        with:
+          name: Luba-Windows
+          path: dist/Luba-Setup.exe
+
+      - name: Publier dans les Releases (quand un tag vX.Y.Z est poussé)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Luba-Setup.exe
